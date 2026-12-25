@@ -16,7 +16,7 @@ Version 1.0.8 can observe ChatGPT’s Stop control before the sent message appea
 | Opera | opera:extensions |
 | Vivaldi and other compatible desktop Chromium browsers | Open the browser’s extension manager |
 
-Turn on **Developer mode**, choose **Load unpacked**, and select **C:\Users\abhij\Extra\GPT Bulk**. Refresh any open ChatGPT tabs.
+Turn on **Developer mode**, choose **Load unpacked**, and select the folder you extracted (the folder containing `manifest.json`). Refresh any open ChatGPT tabs.
 
 For a temporary Firefox installation, open **about:debugging**, choose **This Firefox**, click **Load Temporary Add-on**, and select **manifest.json**. Firefox removes temporary installations when it restarts. Safari and mobile browsers are outside this package’s supported scope.
 
@@ -29,7 +29,7 @@ For a temporary Firefox installation, open **about:debugging**, choose **This Fi
 
 If GPT Bulk cannot confirm that a reply finished, it offers **I checked: ChatGPT finished**. Use this only after confirming the reply is complete. It applies to the current reply. The extension checks the next reply separately.
 
-Queues are stored locally by conversation. A reload or closed tab pauses processing. Chrome can suspend background tabs and a sleeping computer pauses execution. Prompts go through the ChatGPT website using your existing session and its usage limits. The extension uses no API key or external server.
+Queues are stored locally by conversation. Use **Pause** to stop the queue from advancing. A reply already underway may finish. A reload or closed tab pauses processing. Chrome can suspend background tabs and a sleeping computer pauses execution. Prompts go through the ChatGPT website using your existing session and its usage limits. The extension uses no API key or external server.
 
 ## How sending works
 
@@ -39,4 +39,4 @@ ChatGPT can change these controls. If the extension cannot recognize a completio
 
 ## Browser check
 
-Install Playwright separately, run its Chromium installer, and run **node qa/browser.cjs**. Set **PLAYWRIGHT_MODULE** if Playwright is installed outside this folder. Set **BROWSER_EXE** to try an installed Chromium browser in a fresh profile. The check uses a simulated ChatGPT page. It exercises a thinking gap, exact multiline text, duplicate runner protection, draft protection, and an interrupted send without sending live prompts.
+Install Playwright separately, run its Chromium installer, and run **node qa/browser.cjs**. Set **PLAYWRIGHT_MODULE** if Playwright is installed outside this folder. Set **BROWSER_EXE** to try an installed Chromium browser in a fresh profile. The check uses a simulated page, not a real account. Passing it does not verify that the extension works with the current live ChatGPT interface. It exercises a thinking gap, exact multiline text, duplicate runner protection, draft protection, and an interrupted send without sending live prompts.
