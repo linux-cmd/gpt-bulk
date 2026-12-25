@@ -68,8 +68,7 @@ function mock() {
     else send.disabled = false;
   };
   send.onclick = () => {
-    // Model an editor that exports separate paragraphs with blank lines but
-    // preserves a hard break inside a paragraph as one newline.
+    // In this editor Enter starts a paragraph (two newlines); Shift+Enter stays inside it (one).
     const text = prose?.text() ?? [...editor.children].map(paragraph => [...paragraph.childNodes]
       .map(node => node.nodeName === "BR" ? "\n" : node.textContent).join("")).join("\n\n");
     window.sent.push(text);
@@ -79,6 +78,7 @@ function mock() {
     setRole(user, "user", "u" + window.sent.length);
     user.style.whiteSpace = "pre-wrap";
     user.textContent = text;
+    // Let Stop disappear before the message shows up. A vanished button isn't a send receipt.
     if (earlyStop) setTimeout(() => messages.append(user), 700);
     else messages.append(user);
     if (prose) prose.clear();
@@ -94,6 +94,7 @@ function mock() {
     answer.textContent = "Checking sources…";
     article.append(answer);
     setRole(answer, "assistant", "a" + window.sent.length);
+    // This button copies a code block, not the whole reply. It shouldn't unblock the queue.
     if (rollout) answer.insertAdjacentHTML("beforeend", '<pre><button aria-label="Copy">Copy code</button></pre>');
     messages.append(article);
   };
